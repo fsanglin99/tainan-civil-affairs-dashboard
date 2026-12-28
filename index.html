@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="臺南市民政局人力、預算、自治行政、區里與殯葬公墓概況">
+  <title>臺南市民政局｜局長綜覽</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #1f6f8b;
+      --teal: #2a9d8f;
+      --gold: #e9a23b;
+      --red: #b94b4b;
+      --ink: #243b53;
+      --muted: #627d98;
+      --line: #d9e2ec;
+      --paper: #f3f7fa;
+      --white: #fff;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    header {
+      padding: 30px clamp(20px, 5vw, 72px) 26px;
+      color: white;
+      background: linear-gradient(118deg, #102a43 0%, #1f6f8b 100%);
+    }
+    .topline { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .eyebrow { margin: 0 0 7px; font-size: 12px; letter-spacing: .12em; opacity: .78; }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 38px); letter-spacing: .02em; }
+    .subtitle { margin: 9px 0 0; color: #d9eaf2; font-size: 14px; }
+    .source-tag { border: 1px solid #ffffff55; padding: 8px 12px; border-radius: 999px; font-size: 12px; }
+    nav { display: flex; gap: 8px; padding: 14px clamp(20px, 5vw, 72px); overflow-x: auto; background: #fff; border-bottom: 1px solid var(--line); }
+    nav a { color: var(--muted); text-decoration: none; padding: 8px 13px; border-radius: 8px; white-space: nowrap; font-size: 13px; }
+    nav a:hover, nav a:focus { background: #eaf3f7; color: var(--navy); }
+    main { width: min(1400px, 100%); margin: auto; padding: 24px clamp(16px, 4vw, 56px) 52px; }
+    section { scroll-margin-top: 18px; margin: 0 0 28px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 0 0 14px; }
+    h2 { color: var(--navy); font-size: 20px; margin: 0; }
+    .section-note { color: var(--muted); font-size: 12px; margin: 0; }
+    .grid { display: grid; gap: 14px; }
+    .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px #102a4308; min-width: 0; }
+    .kpi-label { color: var(--muted); font-size: 12px; }
+    .kpi-value { font-size: clamp(23px, 3vw, 32px); font-weight: 750; color: var(--navy); margin: 7px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-foot { color: var(--muted); font-size: 11px; }
+    .card h3 { color: var(--navy); font-size: 15px; margin: 0 0 5px; }
+    .card-sub { color: var(--muted); font-size: 11px; margin: 0 0 15px; }
+    .bar-row { display: grid; grid-template-columns: minmax(90px, 1.1fr) 3fr minmax(82px, .9fr); gap: 10px; align-items: center; margin: 12px 0; font-size: 12px; }
+    .bar-label { color: var(--ink); }
+    .bar-track { height: 13px; background: #edf2f7; border-radius: 20px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: inherit; min-width: 2px; }
+    .bar-number { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 11px; margin-top: 14px; }
+    .legend span { display: inline-flex; gap: 6px; align-items: center; }
+    .dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; }
+    .stacked { height: 18px; display: flex; border-radius: 20px; overflow: hidden; background: #edf2f7; margin: 15px 0 8px; }
+    .stacked span { height: 100%; }
+    .stat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .stat strong { display: block; color: var(--navy); font-size: 20px; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .rank-list { display: grid; gap: 8px; }
+    .rank-item { display: grid; grid-template-columns: 24px 65px 1fr auto; gap: 8px; align-items: center; font-size: 12px; }
+    .rank-num { color: #91a4b7; }
+    .rank-track { height: 9px; border-radius: 9px; background: #edf2f7; overflow: hidden; }
+    .rank-track i { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+    .table-wrap { overflow-x: auto; max-height: 480px; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid #edf2f7; text-align: right; white-space: nowrap; }
+    th { position: sticky; top: 0; background: #f5f8fb; color: var(--muted); font-weight: 600; }
+    th:first-child, td:first-child { text-align: left; }
+    tbody tr:hover { background: #f6fbfd; }
+    .search { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; margin: 8px 0 11px; }
+    .callout { border-left: 4px solid var(--gold); background: #fff8e9; padding: 13px 15px; border-radius: 8px; color: #684b1d; font-size: 12px; line-height: 1.65; }
+    .privacy { border-left-color: var(--teal); background: #eaf7f4; color: #235d55; }
+    .muted { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eaf3f7; color: var(--blue); font-size: 10px; margin: 3px 4px 0 0; }
+    footer { color: var(--muted); text-align: center; font-size: 11px; padding: 18px; border-top: 1px solid var(--line); }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three { grid-template-columns: 1fr; } }
+    @media (max-width: 650px) { .two { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 82px 1fr 76px; gap: 6px; font-size: 11px; } .source-tag { display: none; } }
+    @media print { nav { display: none; } body { background: white; } .card { box-shadow: none; break-inside: avoid; } main { width: 100%; padding: 12px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topline">
+      <div>
+        <p class="eyebrow">TAINAN CITY · CIVIL AFFAIRS BUREAU</p>
+        <h1>民政局｜局長綜覽</h1>
+        <p class="subtitle">人力配置・預算概況・自治行政・殯葬與公墓</p>
+      </div>
+      <div class="source-tag">來源：民政局基本資料.md・儀錶板-自治.md・南山公墓資料1.md</div>
+    </div>
+  </header>
+  <nav aria-label="儀表板導覽">
+    <a href="#overview">總覽</a><a href="#budget">預算</a><a href="#people">人力與區里</a><a href="#services">業務指標</a><a href="#autonomy">自治行政</a><a href="#cemetery">殯葬與公墓</a><a href="#notes">資料說明</a>
+  </nav>
+  <main>
+    <section id="overview">
+      <div class="section-heading"><h2>整體概況</h2><p class="section-note">以附件所列數據為準；未提供的項目不推估</p></div>
+      <div class="grid kpis">
+        <article class="card"><div class="kpi-label">人力總計</div><div class="kpi-value">3,707</div><div class="kpi-foot">全局與 37 區公所合計</div></article>
+        <article class="card"><div class="kpi-label">116 年歲出預算</div><div class="kpi-value">7,215,784</div><div class="kpi-foot">原表未標示金額單位</div></article>
+        <article class="card"><div class="kpi-label">區里服務網絡</div><div class="kpi-value">37 區</div><div class="kpi-foot">650 里・9,661 鄰</div></article>
+        <article class="card"><div class="kpi-label">南山公墓整合範圍</div><div class="kpi-value">27.07</div><div class="kpi-foot">公頃｜各區墓塚數與認領數待核對口徑</div></article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>局長視角摘要</h3>
+          <p class="muted">區公所人力 2,918 人，約占總人力 78.7%；116 年歲出預算較 115 年預算減少約 3.2%，但 115 年實際數高於當年預算約 1.7%（依原表數值計算）。</p>
+          <div><span class="badge">37 區公所</span><span class="badge">18 戶政事務所</span><span class="badge">1 殯葬管理所</span></div>
+        </article>
+        <article class="card">
+          <h3>資料注意事項</h3>
+          <p class="muted">歲入、歲出預算的金額單位未標示；「追加減」欄位按表中數字呈現，解讀前宜確認計算口徑。部分細項未提供歷年實際數，儀表板不補值。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="budget">
+      <div class="section-heading"><h2>預算概況</h2><p class="section-note">原表單位未標示；保留原始數字</p></div>
+      <div class="grid two">
+        <article class="card">
+          <h3>歲入</h3><p class="card-sub">115 年預算、115 年實際與 116 年預算</p>
+          <div id="revenue-chart"></div>
+          <div class="muted">116 年預算較 115 年預算 <strong id="revenue-change"></strong></div>
+        </article>
+        <article class="card">
+          <h3>歲出</h3><p class="card-sub">115 年預算、115 年實際與 116 年預算</p>
+          <div id="expense-chart"></div>
+          <div class="muted">116 年預算較 115 年預算 <strong id="expense-change"></strong></div>
+        </article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>116 年歲出預算配置</h3><p class="card-sub">依原表機關分類；合計 7,215,784</p>
+          <div id="agency-chart"></div>
+        </article>
+        <article class="card">
+          <h3>民政局歲出功能分類</h3><p class="card-sub">合計 823,886；原表未標示金額單位</p>
+          <div id="function-chart"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="people">
+      <div class="section-heading"><h2>人力與區里服務</h2><p class="section-note">人數為附件彙整數；不含姓名、電話等個人資料</p></div>
+      <div class="grid two">
+        <article class="card">
+          <h3>全局人力結構</h3><p class="card-sub">編制與其他人員</p>
+          <div id="staff-chart"></div>
+          <div class="legend"><span><i class="dot" style="background:#1f6f8b"></i>編制 2,306（62.2%）</span><span><i class="dot" style="background:#e9a23b"></i>其他 1,401（37.8%）</span></div>
+          <div class="muted" style="margin-top:12px">機關別：民政局 133、戶政事務所 489、殯葬管理所 167、區公所 2,918。</div>
+        </article>
+        <article class="card">
+          <h3>區公所人力分布</h3><p class="card-sub">最高與最低人數（全部 37 區可於下表搜尋）</p>
+          <div id="district-rank" class="rank-list"></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>37 區公所人數明細</h3>
+        <input id="district-search" class="search" type="search" placeholder="搜尋行政區" aria-label="搜尋行政區">
+        <div class="table-wrap"><table><thead><tr><th>行政區</th><th>人數</th></tr></thead><tbody id="district-table"></tbody></table></div>
+      </article>
+    </section>
+
+    <section id="services">
+      <div class="section-heading"><h2>業務與服務量能</h2><p class="section-note">非時間序列指標；不可據此判斷年度增減</p></div>
+      <div class="grid three">
+        <article class="card">
+          <h3>區里基礎網絡</h3><div class="stat-list">
+            <div class="stat"><strong>37</strong><span>行政區</span></div><div class="stat"><strong>650</strong><span>里</span></div>
+            <div class="stat"><strong>9,661</strong><span>鄰</span></div><div class="stat"><strong>1,296</strong><span>列管監視器</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>活動空間與活化</h3><div class="stat-list">
+            <div class="stat"><strong>371</strong><span>里活動中心</span></div><div class="stat"><strong>27</strong><span>無活動中心之里</span></div>
+            <div class="stat"><strong>174</strong><span>關懷據點</span></div><div class="stat"><strong>23</strong><span>出租營運</span></div>
+            <div class="stat"><strong>290</strong><span>太陽能光電處</span></div><div class="stat"><strong>384</strong><span>卡拉 OK 租用台數</span></div>
+          </div>
+          <p class="muted">另列社政類活動中心 150 座、其他集會所／中山堂 122 處；原表另有 121 與 150 的列管分類數，口徑待確認。</p>
+        </article>
+        <article class="card">
+          <h3>調解與環境列管</h3><div class="stat-list">
+            <div class="stat"><strong>50</strong><span>法扶律師</span></div><div class="stat"><strong>421</strong><span>調解委員</span></div>
+            <div class="stat"><strong>8,202</strong><span>列管空地</span></div><div class="stat"><strong>1,988</strong><span>列管空屋</span></div>
+            <div class="stat"><strong>698</strong><span>完成認養／綠美化</span></div><div class="stat"><strong>2,156,000 元</strong><span>115 年卡拉 OK 公播費預算（約）</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="callout privacy" style="margin-top:14px"><strong>個資保護：</strong>附件含主管通訊錄與手機號碼；此儀表板刻意不呈現姓名、電話或個人職務名單，只呈現彙總數字。</div>
+    </section>
+
+    <section id="autonomy">
+      <div class="section-heading"><h2>自治行政補充資料</h2><p class="section-note">來源：儀錶板-自治.md；附件未註明統計日期</p></div>
+      <div class="grid kpis">
+        <article class="card"><div class="kpi-label">活動中心與集會所</div><div class="kpi-value">648</div><div class="kpi-foot">里活動中心 376・社會局列管 149・其他集會所 123</div></article>
+        <article class="card"><div class="kpi-label">尚無活動中心</div><div class="kpi-value">27 里</div><div class="kpi-foot">分布於 14 個行政區</div></article>
+        <article class="card"><div class="kpi-label">列管空地</div><div class="kpi-value">7,999</div><div class="kpi-foot">面積 1,437.71 公頃（本附件口徑）</div></article>
+        <article class="card"><div class="kpi-label">空地認養</div><div class="kpi-value">856</div><div class="kpi-foot">156.77 公頃・維護經費 640 萬元</div></article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>活動中心建設案件</h3><p class="card-sub">來源合計 73 案；各階段數量依附件列示</p>
+          <div id="construction-chart"></div>
+        </article>
+        <article class="card">
+          <h3>卡拉 OK 租賃量能</h3><p class="card-sub">依附件所列年度上限與租賃數</p>
+          <div id="karaoke-chart"></div>
+          <p class="muted">115 年租賃 387 台（上限 405 台）；116 年上限 415 台。另一來源另列租用總數 384 台，統計日期未附，暫不取代。</p>
+        </article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>空地列管與認養</h3><p class="card-sub">自治行政附件單獨呈現；不與其他來源合併</p>
+          <div class="stat-list">
+            <div class="stat"><strong>7,999 塊</strong><span>列管空地</span></div><div class="stat"><strong>1,437.71 公頃</strong><span>列管面積</span></div>
+            <div class="stat"><strong>856 塊</strong><span>已認養</span></div><div class="stat"><strong>156.77 公頃</strong><span>認養面積</span></div>
+          </div>
+          <p class="muted">附件另列認養維護經費 640 萬元；未提供統計日期。</p>
+        </article>
+        <article class="card">
+          <h3>調解與法扶</h3><p class="card-sub">自治行政附件的人數分類</p>
+          <div class="stat-list">
+            <div class="stat"><strong>415</strong><span>一般調解委員</span></div><div class="stat"><strong>2</strong><span>原住民委員</span></div>
+            <div class="stat"><strong>3</strong><span>新住民委員</span></div><div class="stat"><strong>50</strong><span>法扶律師</span></div>
+          </div>
+          <p class="muted">委員分類加總 420 人；基本資料附件另列 421 位，兩來源均未附統計日期，差異待確認。</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>跨來源差異：</strong>活動中心新附件合計 648（376／149／123），原基本資料列 643（371／150／122）；空地列管新附件為 7,999 塊、認養 856 塊，原基本資料為 8,202 塊、698 處完成認養／綠美化。兩份附件未附足以判斷新舊或統計口徑的日期與定義，故並列保留、不直接覆蓋。</div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>活動中心建設資金</h3><p class="card-sub">金額單位：萬元</p>
+          <div class="stat-list">
+            <div class="stat"><strong>15,318</strong><span>中央補助</span></div><div class="stat"><strong>248,717</strong><span>市府自籌</span></div>
+            <div class="stat"><strong>264,035</strong><span>來源合計</span></div><div class="stat"><strong>640</strong><span>空地認養維護經費</span></div>
+          </div>
+          <p class="muted">中央補助＋市府自籌＝264,035 萬元，與來源合計一致。</p>
+        </article>
+        <article class="card">
+          <h3>建設案件各階段</h3><p class="card-sub">案件數；不代表年度完成率</p>
+          <div class="table-wrap"><table><thead><tr><th>階段</th><th>案件數</th></tr></thead><tbody>
+            <tr><td>規劃</td><td>2</td></tr><tr><td>設計</td><td>6</td></tr><tr><td>招標</td><td>0</td></tr>
+            <tr><td>施工</td><td>26</td></tr><tr><td>驗收</td><td>4</td></tr><tr><td>啟用</td><td>35</td></tr><tr><td>來源合計</td><td>73</td></tr>
+          </tbody></table></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cemetery">
+      <div class="section-heading"><h2>殯葬與南山公墓</h2><p class="section-note">來源：南山公墓資料1.md；依附件原列期間及單位</p></div>
+      <div class="grid kpis">
+        <article class="card"><div class="kpi-label">南山公墓整合範圍</div><div class="kpi-value">27.07</div><div class="kpi-foot">公頃</div></article>
+        <article class="card"><div class="kpi-label">已列明墓塚需求</div><div class="kpi-value">9,941+</div><div class="kpi-foot">詳細專案表合計；來源另有 8,202+ 摘要值，待核</div></article>
+        <article class="card"><div class="kpi-label">公立納骨塔使用率</div><div class="kpi-value">78.0%</div><div class="kpi-foot">33 座・總櫃位 546,923 個</div></article>
+        <article class="card"><div class="kpi-label">115 年起自行遷葬補助</div><div class="kpi-value">17 座</div><div class="kpi-foot">D 區 12・B 區 4・C 區 1</div></article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>南山公墓分區專案</h3><p class="card-sub">面積與數量照來源列示；C 區合併土地資料分列</p>
+          <div class="table-wrap"><table><thead><tr><th>區別／土地</th><th>面積（公頃）</th><th>墓塚數</th><th>認領／補助進度</th></tr></thead><tbody>
+            <tr><td>A 殯葬專區一期</td><td>5.60</td><td>1,540 門</td><td>107–109 年認領 577 座</td></tr>
+            <tr><td>B 殯葬專區二期</td><td>10.87</td><td>3,763 門</td><td>115 年起補助 4 座</td></tr>
+            <tr><td>C 工務局土地（公兒 S44 周邊）</td><td>1.60</td><td>實墳 789、空墳 950</td><td>115 年起補助 1 座</td></tr>
+            <tr><td>C 民政局土地（鹽埕區 5 筆）</td><td>1.60</td><td>併入 C 區清查</td><td>107–109 年認領 280；115–116.2 年認領 17</td></tr>
+            <tr><td>C 財政稅務局土地（鹽埕區 2 筆）</td><td>0.60</td><td>併入 C 區整體規劃</td><td>—</td></tr>
+            <tr><td>D 永成路／西門路／大成路／中華南路範圍</td><td>5.70</td><td>2,499 門</td><td>115 年起補助 12 座</td></tr>
+            <tr><td>E 三山懷遠堂周邊公有地</td><td>1.10</td><td>400 門</td><td>清查與遷葬準備中</td></tr>
+            <tr><td>來源詳細列示合計</td><td>27.07</td><td>9,941+</td><td>歷史認領 857；近期認領 17；補助 17</td></tr>
+          </tbody></table></div>
+        </article>
+        <article class="card">
+          <h3>公墓、納骨設施與火化</h3><p class="card-sub">使用率與處理量依來源附件列示</p>
+          <div class="stat-list">
+            <div class="stat"><strong>339 處</strong><span>公立公墓：禁葬 312、使用中 27（含 7 處示範公墓）</span></div>
+            <div class="stat"><strong>78.5%</strong><span>公立神主牌位使用率：已售 51,014／總位數 64,993</span></div>
+            <div class="stat"><strong>45.5%</strong><span>私立納骨堂使用率：已售 192,715／總櫃位 423,097</span></div>
+            <div class="stat"><strong>18,888 件</strong><span>114 年火化處置量：公立 17,878、私立 1,010</span></div>
+          </div>
+          <p class="muted">公立納骨塔未售 120,525 個；公立神主牌位未售 13,979 個；私立納骨堂未售 230,382 個。</p>
+        </article>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <article class="card">
+          <h3>殯葬管理與總務預算</h3><p class="card-sub">116 年；金額照來源格式</p>
+          <div class="stat-list">
+            <div class="stat"><strong>6 億 6,106.1 萬元</strong><span>管理及總務費用預算</span></div>
+            <div class="stat"><strong>1 億 3,306.2 萬元</strong><span>固定資產預算</span></div>
+          </div>
+          <div id="funeral-budget-chart" style="margin-top:10px"></div>
+          <p class="muted">管理及總務費用分布占比：殯管所 33.1%、民政局 31.1%、區公所 22.6%、遷葬 13.2%。</p>
+        </article>
+        <article class="card">
+          <h3>補助與環保自然葬</h3><p class="card-sub">補助及累計統計期間依來源</p>
+          <div class="stat-list">
+            <div class="stat"><strong>7,898.4 萬元</strong><span>平民安葬補助相關累計金額（來源標示）</span></div>
+            <div class="stat"><strong>41,287 人次</strong><span>捐款人次，截至 115 年 10 月 31 日</span></div>
+            <div class="stat"><strong>1,140 件</strong><span>補助件數；補助金額 1,710 萬元</span></div>
+            <div class="stat"><strong>13,856 人次</strong><span>環保自然葬推廣總計，102–115 年 10 月 31 日</span></div>
+          </div>
+          <p class="muted">自然葬人次：102–114 年 12,191，加 115 年截至 10 月 31 日 1,665。</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>南山公墓數據待核：</strong>摘要表列「遷葬數量 8,202+」，詳細專案表列 9,941+（含 C 區已知 1,739 座）；來源未說明兩者範圍差異，故並列呈現。認領數同時以「人次」與「座」描述；儀表板按分項列出 857 座歷史認領及 17 座近期認領，不將兩種單位混算為確定總人次。</div>
+    </section>
+
+    <section id="notes">
+      <div class="section-heading"><h2>資料品質與解讀</h2></div>
+      <div class="grid two">
+        <div class="callout"><strong>口徑待確認：</strong>附件對活動空間列出「里活動中心 371、社政類 150、其他集會所／中山堂 122」，另一區塊則列「區里活動中心 371、自行列管 121、社會 150」。分類定義與 121／122 差異尚未釐清，故不合併計算。</div>
+        <div class="callout"><strong>預算資料：</strong>歲入與歲出數值未標明金額單位；不同年度的預算與實際數比較僅按原表呈現。區公所、戶政事務所細項未完整提供 115 年數據，不推估缺漏值。</div>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>更新資料處理：</strong>新增的自治行政資料與原始彙整數字存在差異，且未附統計日期；活動中心、空地、認養及調解委員數暫以來源分列，待取得統計基準日與定義後再決定是否替換。</div>
+      <p class="muted" style="margin-top:12px">來源附件：民政局基本資料.md、儀錶板-自治.md、南山公墓資料1.md。此頁為依附件整理的本機儀表板，不連接或回寫 Google Drive；更新資料時請重新提供最新版來源。</p>
+    </section>
+  </main>
+  <footer>臺南市民政局資料儀表板｜本機檔案｜不含人員通訊錄個資</footer>
+
+  <script>
+    const fmt = n => Number(n).toLocaleString("zh-TW");
+    const moneyRows = (target, rows, color) => {
+      const max = Math.max(...rows.map(r => r.value));
+      document.getElementById(target).innerHTML = rows.map(r =>
+        `<div class="bar-row"><span class="bar-label">${r.label}</span><div class="bar-track"><div class="bar-fill" style="width:${r.value / max * 100}%;background:${color}"></div></div><span class="bar-number">${fmt(r.value)}</span></div>`
+      ).join("");
+    };
+    const revenue = [{label:"115 年預算",value:484596},{label:"115 年實際",value:597666},{label:"116 年預算",value:531508}];
+    const expense = [{label:"115 年預算",value:7454780},{label:"115 年實際",value:7579029},{label:"116 年預算",value:7215784}];
+    moneyRows("revenue-chart", revenue, "#2a9d8f");
+    moneyRows("expense-chart", expense, "#1f6f8b");
+    const pct = (a,b) => ((a-b)/b*100).toFixed(1) + "%";
+    document.getElementById("revenue-change").textContent = pct(531508,484596);
+    document.getElementById("expense-change").textContent = pct(7215784,7454780);
+
+    const agencies = [
+      {label:"民政局",value:823886},{label:"殯葬所",value:34180},
+      {label:"戶政所（18）",value:598015},{label:"區公所（37）",value:5759703}
+    ];
+    const functions = [
+      {label:"民政業務",value:326511},{label:"戶政業務",value:168726},
+      {label:"一般行政",value:138908},{label:"一般建築",value:122913},
+      {label:"宗教禮俗",value:39325},{label:"役政業務",value:22443},
+      {label:"第一預備金",value:5060}
+    ];
+    const colorSet = ["#1f6f8b","#2a9d8f","#e9a23b","#6c83b5","#9a6fb0","#5790a6","#a6b85b"];
+    const shareChart = (id, rows) => {
+      const total = rows.reduce((a,r)=>a+r.value,0);
+      document.getElementById(id).innerHTML = rows.map((r,i) =>
+        `<div class="bar-row"><span class="bar-label">${r.label}</span><div class="bar-track"><div class="bar-fill" style="width:${r.value/Math.max(...rows.map(x=>x.value))*100}%;background:${colorSet[i%colorSet.length]}"></div></div><span class="bar-number">${fmt(r.value)} · ${(r.value/total*100).toFixed(1)}%</span></div>`
+      ).join("");
+    };
+    shareChart("agency-chart", agencies);
+    shareChart("function-chart", functions);
+
+    const staffed = [{label:"編制",value:2306,color:"#1f6f8b"},{label:"其他",value:1401,color:"#e9a23b"}];
+    document.getElementById("staff-chart").innerHTML =
+      `<div class="stacked" role="img" aria-label="編制 2,306 人，其他 1,401 人">${staffed.map(r=>`<span title="${r.label} ${fmt(r.value)} 人" style="width:${r.value/3707*100}%;background:${r.color}"></span>`).join("")}</div>`;
+
+    const construction = [
+      {label:"規劃",value:2},{label:"設計",value:6},{label:"招標",value:0},
+      {label:"施工",value:26},{label:"驗收",value:4},{label:"啟用",value:35}
+    ];
+    shareChart("construction-chart", construction);
+    moneyRows("karaoke-chart", [
+      {label:"115 年上限",value:405},{label:"115 年已租",value:387},{label:"116 年上限",value:415}
+    ], "#2a9d8f");
+    const funeralShares = [
+      {label:"殯管所",value:33.1},{label:"民政局",value:31.1},
+      {label:"區公所",value:22.6},{label:"遷葬",value:13.2}
+    ];
+    document.getElementById("funeral-budget-chart").innerHTML = funeralShares.map((r,i) =>
+      `<div class="bar-row"><span class="bar-label">${r.label}</span><div class="bar-track"><div class="bar-fill" style="width:${r.value}%;background:${colorSet[i]}"></div></div><span class="bar-number">${r.value.toFixed(1)}%</span></div>`
+    ).join("");
+
+    const districts = [
+      ["新營區",106],["鹽水區",76],["白河區",87],["柳營區",65],["後壁區",75],
+      ["東山區",72],["麻豆區",95],["下營區",71],["六甲區",59],["官田區",75],
+      ["大內區",58],["佳里區",103],["學甲區",82],["西港區",72],["七股區",77],
+      ["將軍區",81],["北門區",64],["新化區",80],["善化區",109],["新市區",79],
+      ["安定區",81],["山上區",52],["玉井區",61],["楠西區",55],["南化區",62],
+      ["左鎮區",47],["仁德區",98],["歸仁區",94],["關廟區",75],["龍崎區",53],
+      ["永康區",180],["東區",101],["南區",79],["北區",73],["中西區",65],
+      ["安南區",100],["安平區",56]
+    ];
+    const districtTotal = districts.reduce((a,r)=>a+r[1],0);
+    const sorted = [...districts].sort((a,b)=>b[1]-a[1]);
+    document.getElementById("district-rank").innerHTML = [
+      ...sorted.slice(0,3).map((r,i)=>({r,i,label:"人數最多"})),
+      ...sorted.slice(-3).reverse().map((r,i)=>({r,i,label:"人數較少"}))
+    ].map((x,i)=>`<div class="rank-item"><span class="rank-num">${i+1}</span><span>${x.r[0]}</span><span class="rank-track"><i style="width:${x.r[1]/sorted[0][1]*100}%"></i></span><strong>${fmt(x.r[1])}</strong></div>`).join("");
+    const tbody = document.getElementById("district-table");
+    const drawDistricts = query => {
+      tbody.innerHTML = districts.filter(r=>r[0].includes(query)).map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join("");
+    };
+    drawDistricts("");
+    document.getElementById("district-search").addEventListener("input", e=>drawDistricts(e.target.value.trim()));
+    if (districtTotal !== 2918) {
+      document.querySelector("#people .section-note").textContent = `區公所人數明細加總 ${fmt(districtTotal)}，與原表合計 2,918 不同，請核對`;
+    }
+  </script>
+</body>
+</html>
